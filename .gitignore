@@ -1,0 +1,63 @@
+# Node / package managers
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Next.js build output & caches
+.next/
+out/
+build/
+.next/**/cache
+.next/**/trace
+
+# Production / build artifacts
+dist/
+*.local
+*.production
+
+# Env files (do NOT commit secrets)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.test
+.env.*.secret
+
+# Logs
+logs/
+*.log
+pnpm-lock.yaml.*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Testing / Coverage
+coverage/
+jest-cache/
+.vitest/
+
+# Static export / Storybook
+export/
+.storybook-static/
+
+# Misc keys / creds
+*.pem
+*.key
+*.crt
+
+# Vercel / deployment caches
+.vercel/
+.vercel_build_output/
