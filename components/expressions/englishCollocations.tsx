@@ -1,14 +1,12 @@
 "use client";
 import Link from "next/link";
-
 import React, { useState } from 'react';
 import { 
   BookOpen, Search, Clock, ArrowRight, Bookmark, Globe, 
-  Sparkles, Star, Zap, TrendingUp, CheckCircle, XCircle, 
-  Layers, AlertTriangle, Briefcase, Handshake, Puzzle, 
-  MessageCircle, Link as LinkIcon, Target
+  Sparkles, TrendingUp, CheckCircle, XCircle, 
+  Layers, Briefcase, Handshake, Puzzle, 
+  Link as LinkIcon, Target
 } from 'lucide-react';
-import Navbar from "../navbar";
 
 // --- TYPE DEFINITIONS ---
 interface Category {
@@ -18,9 +16,8 @@ interface Category {
   lessons: number;
   words: number;
   time: string;
-  icon: React.ElementType;
-  color: string;
-  shadow: string;
+  image: string;   // New: Image URL
+  topic: string;   // New: Short text for the cover (e.g. "WORK")
 }
 
 // --- STATIC DATA: COLLOCATIONS ---
@@ -32,9 +29,8 @@ const CATEGORIES: Category[] = [
     lessons: 14,
     words: 180,
     time: "1h 30m",
-    icon: Layers,
-    color: "from-violet-300 via-violet-200 to-purple-200",
-    shadow: "shadow-violet-200"
+    image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=400&auto=format&fit=crop", // Writing/Notebook
+    topic: "MAKE",
   },
   {
     title: "Business & Work",
@@ -43,9 +39,8 @@ const CATEGORIES: Category[] = [
     lessons: 25,
     words: 320,
     time: "2h 45m",
-    icon: Briefcase,
-    color: "from-blue-300 via-blue-200 to-sky-200",
-    shadow: "shadow-blue-200"
+    image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=400&auto=format&fit=crop", // Office
+    topic: "WORK",
   },
   {
     title: "Have, Take & Give",
@@ -54,9 +49,8 @@ const CATEGORIES: Category[] = [
     lessons: 18,
     words: 210,
     time: "2h 10m",
-    icon: Handshake,
-    color: "from-orange-300 via-orange-200 to-amber-200",
-    shadow: "shadow-orange-200"
+    image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=400&auto=format&fit=crop", // Meeting/People
+    topic: "VERBS",
   },
   {
     title: "Adjective + Noun Pairs",
@@ -65,25 +59,42 @@ const CATEGORIES: Category[] = [
     lessons: 12,
     words: 150,
     time: "1h 15m",
-    icon: Puzzle,
-    color: "from-emerald-300 via-emerald-200 to-teal-200",
-    shadow: "shadow-emerald-200"
+    image: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=400&auto=format&fit=crop", // Rain/Nature
+    topic: "PAIRS",
   },
-    
 ];
 
 // --- COMPONENT: CATEGORY CARD ---
 const CategoryCard = ({ category }: { category: Category }) => (
   <div className="group bg-white rounded-[2rem] p-5 border border-slate-100 hover:border-blue-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex gap-6 overflow-hidden relative">
-    {/* Card Icon Design */}
-    <div className={`hidden sm:flex w-28 shrink-0 rounded-2xl bg-gradient-to-br ${category.color} p-4 flex-col items-center justify-center relative shadow-lg ${category.shadow} group-hover:scale-105 transition-transform duration-300`}>
-      <div className="absolute inset-0 bg-white/10 rounded-2xl"></div>
-      <div className="absolute top-3 w-8 h-1 bg-white/30 rounded-full"></div>
-      <div className="relative z-10 text-center flex flex-col items-center">
-        <category.icon className="w-10 h-10 text-slate-800 mb-1 opacity-80" strokeWidth={1.5} />
+    
+    {/* Book Cover Design (Image Only) */}
+    <div className="hidden sm:flex w-28 shrink-0 rounded-2xl bg-slate-900 flex-col items-center justify-center relative shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+      
+      {/* Background Image */}
+      <img 
+        src={category.image} 
+        alt={category.topic}
+        className="absolute inset-0 w-full h-full object-cover opacity-80"
+      />
+      
+      {/* Dark Overlay for Text Readability */}
+      <div className="absolute inset-0 bg-black/40"></div>
+
+      {/* Top Decor Line */}
+      <div className="absolute top-3 w-8 h-1 bg-white/40 rounded-full z-10"></div>
+      
+      {/* Text Content */}
+      <div className="relative z-10 text-center p-2">
+        <span className="block text-[10px] font-black tracking-widest text-white/80 mb-1 uppercase">TOPIC</span>
+        <span className="block text-2xl font-black text-white tracking-tighter drop-shadow-md">
+          {category.topic}
+        </span>
       </div>
-      <div className="absolute bottom-3 right-3 bg-white/90 p-1.5 rounded-full shadow-sm">
-        <ArrowRight className="w-3 h-3 text-slate-700" />
+
+      {/* Arrow Icon */}
+      <div className="absolute bottom-3 right-3 bg-white/20 backdrop-blur-sm p-1.5 rounded-full z-10">
+        <ArrowRight className="w-3 h-3 text-white" />
       </div>
     </div>
 

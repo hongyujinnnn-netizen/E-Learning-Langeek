@@ -486,7 +486,7 @@ export function FeaturesShowcase() {
     return () => clearInterval(interval)
   }, [isPaused, features.length])
 
-  const handleFeatureClick = (index) => {
+  const handleFeatureClick = (index: number): void => {
     setSelectedFeature(index)
     setIsPaused(true)
     setTimeout(() => setIsPaused(false), 3000)

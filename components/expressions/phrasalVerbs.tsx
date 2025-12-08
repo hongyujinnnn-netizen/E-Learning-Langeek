@@ -5,8 +5,8 @@ import {
   Sparkles, Star, Zap, TrendingUp, CheckCircle, XCircle,
   HelpCircle, Layers, AlertTriangle, Lightbulb, Target, UserCheck, Scale,
 } from 'lucide-react';
-import Navbar from "../navbar";
 import Link from "next/link";
+
 // --- TYPE DEFINITIONS ---
 interface Category {
   title: string;
@@ -15,12 +15,10 @@ interface Category {
   lessons: number;
   words: number;
   time: string;
-  image: string;
-  color: string;
-  shadow: string;
+  image: string;    
+  particle: string;
 }
 
-// --- STATIC DATA ---
 const CATEGORIES: Category[] = [
   {
     title: "Phrasal Verbs Using 'Up'",
@@ -29,9 +27,8 @@ const CATEGORIES: Category[] = [
     lessons: 22,
     words: 289,
     time: "2h 25m",
-    image: "UP",
-    color: "from-emerald-300 via-emerald-200 to-teal-200",
-    shadow: "shadow-emerald-200"
+    image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?q=80&w=400&auto=format&fit=crop", // Books/gloomy
+    particle: "UP",
   },
   {
     title: "Phrasal Verbs Using 'Out'",
@@ -40,9 +37,8 @@ const CATEGORIES: Category[] = [
     lessons: 15,
     words: 215,
     time: "1h 48m",
-    image: "OUT",
-    color: "from-orange-300 via-orange-200 to-amber-200",
-    shadow: "shadow-orange-200"
+    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?q=80&w=400&auto=format&fit=crop", // Coffee/Study
+    particle: "OUT",
   },
   {
     title: "Phrasal Verbs Using 'Off' & 'In'",
@@ -51,9 +47,8 @@ const CATEGORIES: Category[] = [
     lessons: 18,
     words: 256,
     time: "2h 10m",
-    image: "OFF",
-    color: "from-yellow-300 via-yellow-200 to-amber-200",
-    shadow: "shadow-yellow-200"
+    image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=400&auto=format&fit=crop", // Library
+    particle: "OFF",
   },
   {
     title: "Phrasal Verbs Using 'On'",
@@ -62,29 +57,46 @@ const CATEGORIES: Category[] = [
     lessons: 16,
     words: 198,
     time: "1h 35m",
-    image: "ON",
-    color: "from-cyan-300 via-cyan-200 to-sky-200",
-    shadow: "shadow-cyan-200"
+    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=400&auto=format&fit=crop", // Abstract Books
+    particle: "ON",
   },
 ];
 
 // --- COMPONENT: CATEGORY CARD ---
 const CategoryCard = ({ category }: { category: Category }) => (
   <div className="group bg-white rounded-[2rem] p-5 border border-slate-100 hover:border-blue-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.08)] transition-all duration-300 hover:-translate-y-1 cursor-pointer flex gap-6 overflow-hidden relative">
-    {/* Book Cover Design */}
-    <div className={`hidden sm:flex w-28 shrink-0 rounded-2xl bg-gradient-to-br ${category.color} p-4 flex-col items-center justify-center relative shadow-lg ${category.shadow} group-hover:scale-105 transition-transform duration-300`}>
-      <div className="absolute inset-0 bg-white/10 rounded-2xl"></div>
-      <div className="absolute top-3 w-8 h-1 bg-white/30 rounded-full"></div>
-      <div className="relative z-10 text-center">
-        <span className="block text-[10px] font-black tracking-widest text-slate-800/60 mb-1">PARTICLE</span>
-        <span className="block text-2xl font-black text-slate-800 tracking-tighter drop-shadow-sm">{category.image}</span>
+    
+    {/* Book Cover Design (Image Only) */}
+    <div className="hidden sm:flex w-28 shrink-0 rounded-2xl bg-slate-900 flex-col items-center justify-center relative shadow-lg group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+      
+      {/* Background Image */}
+      <img 
+        src={category.image} 
+        alt={category.particle}
+        className="absolute inset-0 w-full h-full object-cover opacity-80"
+      />
+      
+      {/* Dark Overlay for Text Readability */}
+      <div className="absolute inset-0 bg-black/40"></div>
+
+      {/* Top Decor Line */}
+      <div className="absolute top-3 w-8 h-1 bg-white/40 rounded-full z-10"></div>
+      
+      {/* Text Content */}
+      <div className="relative z-10 text-center p-2">
+        <span className="block text-[10px] font-black tracking-widest text-white/80 mb-1 uppercase">PARTICLE</span>
+        <span className="block text-2xl font-black text-white tracking-tighter drop-shadow-md">
+          {category.particle}
+        </span>
       </div>
-      <div className="absolute bottom-3 right-3 bg-white/90 p-1.5 rounded-full shadow-sm">
-        <ArrowRight className="w-3 h-3 text-slate-700" />
+
+      {/* Arrow Icon */}
+      <div className="absolute bottom-3 right-3 bg-white/20 backdrop-blur-sm p-1.5 rounded-full z-10">
+        <ArrowRight className="w-3 h-3 text-white" />
       </div>
     </div>
 
-    {/* Content */}
+    {/* Card Content */}
     <div className="flex-1 flex flex-col py-1">
       <div className="flex items-start justify-between mb-2">
         <h3 className="text-xl font-bold text-slate-800 group-hover:text-blue-600 transition-colors line-clamp-1">
@@ -120,7 +132,7 @@ const CategoryCard = ({ category }: { category: Category }) => (
   </div>
 );
 
-// --- COMPONENT: EDUCATIONAL CONTENT (NEW) ---
+// --- COMPONENT: EDUCATIONAL CONTENT ---
 const EducationalContent = () => {
   return (
     <div className="space-y-12 mt-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -392,7 +404,7 @@ export default function PhrasalVerbs() {
                 </button>
               </div>
 
-              {/* LanGeek Badge (Optional context helper based on your text) */}
+              {/* LanGeek Badge */}
               <div className="bg-slate-800 text-white rounded-[2rem] p-6 shadow-xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-bl-full"></div>
                 <h3 className="font-bold text-lg mb-2 relative z-10">Powered by LanGeek</h3>
