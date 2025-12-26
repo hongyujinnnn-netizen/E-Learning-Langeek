@@ -5,7 +5,8 @@ import {
   Sparkles, Star, Zap, TrendingUp, CheckCircle, XCircle,
   HelpCircle, Layers, AlertTriangle, Lightbulb, Target, UserCheck, Scale,
 } from 'lucide-react';
-import Link from "next/link";
+import Breadcrumb from "@/components/Breadcrumb";
+import DailyChallenge from '../DailyChallenge';
 
 // --- TYPE DEFINITIONS ---
 interface Category {
@@ -252,63 +253,6 @@ const EducationalContent = () => {
   );
 };
 
-// --- COMPONENT: DAILY CHALLENGE ---
-const DailyChallenge = () => {
-  const [answered, setAnswered] = useState<number | null>(null);
-  const correctAnswer = 1;
-
-  const options = ["To vomit", "To mention/introduce", "To lift something"];
-
-  return (
-    <div className="bg-white rounded-[2rem] p-6 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-purple-50 rounded-bl-full -z-0"></div>
-
-      <div className="flex items-center gap-2 mb-4 relative z-10">
-        <div className="bg-gradient-to-br from-purple-500 to-indigo-600 text-white p-2 rounded-lg shadow-md shadow-purple-200">
-          <Zap className="w-5 h-5" />
-        </div>
-        <h3 className="font-bold text-lg text-slate-800">Daily Challenge</h3>
-      </div>
-
-      <div className="space-y-4 relative z-10">
-        <p className="text-slate-600 font-medium">What is the meaning of <span className="text-purple-600 font-bold bg-purple-50 px-2 rounded">"Bring up"</span>?</p>
-
-        <div className="space-y-2">
-          {options.map((opt, idx) => (
-            <button
-              key={idx}
-              onClick={() => setAnswered(idx)}
-              disabled={answered !== null}
-              className={`w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 border flex items-center justify-between
-                ${answered === null
-                  ? "bg-slate-50 border-slate-100 text-slate-600 hover:bg-purple-50 hover:border-purple-200 hover:text-purple-700"
-                  : answered === idx && idx === correctAnswer
-                    ? "bg-emerald-50 border-emerald-200 text-emerald-700"
-                    : answered === idx && idx !== correctAnswer
-                      ? "bg-red-50 border-red-200 text-red-600"
-                      : idx === correctAnswer
-                        ? "bg-emerald-50 border-emerald-200 text-emerald-700"
-                        : "opacity-50"
-                }
-              `}
-            >
-              {opt}
-              {answered === idx && idx === correctAnswer && <CheckCircle className="w-4 h-4" />}
-              {answered === idx && idx !== correctAnswer && <XCircle className="w-4 h-4" />}
-            </button>
-          ))}
-        </div>
-
-        {answered === correctAnswer && (
-          <div className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-2 rounded-lg animate-in fade-in slide-in-from-top-2">
-            🎉 Correct! Usually used in conversation.
-          </div>
-        )}
-      </div>
-    </div>
-  );
-};
-
 // --- MAIN COMPONENT ---
 export default function PhrasalVerbs() {
   return (
@@ -325,25 +269,7 @@ export default function PhrasalVerbs() {
           {/* Header Section */}
           <div className="mb-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="flex-1">
-                {/* Breadcrumb */}
-                <div className="inline-flex flex-wrap items-center gap-2 text-xs font-semibold bg-white px-4 py-1.5 rounded-full shadow-sm border border-slate-100 text-slate-500 mb-6">
-                  <a href="/" className="hover:text-blue-500 transition-colors">Home</a>
-                  <span className="text-slate-300">/</span>
-                  <Link href="/expressions" className="hover:text-blue-500 transition-colors">
-                    Expressions
-                  </Link>
-                  <span className="text-slate-300">/</span>
-                  <span className="text-blue-600">Phrasal Verbs</span>
-                </div>
-
-                <h1 className="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 tracking-tight leading-tight">
-                  Master <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-violet-600">Phrasal Verbs</span>
-                </h1>
-                <p className="text-slate-500 text-lg max-w-2xl leading-relaxed">
-                  Explore lists of phrasal verbs organized by particle. Speak like a native.
-                </p>
-              </div>
+              <Breadcrumb />
 
               {/* Search Bar */}
               <div className="w-full md:w-auto min-w-[300px]">
@@ -384,8 +310,17 @@ export default function PhrasalVerbs() {
 
             {/* Right Column: Sidebar */}
             <div className="w-full lg:w-80 flex flex-col gap-6 shrink-0">
-              <DailyChallenge />
-
+              <DailyChallenge 
+                    category="Phrasal Verbs"
+                    question={
+                      <span>
+                        What is the meaning of <span className="text-purple-600 font-bold bg-purple-50 px-2 rounded">"Bring up"</span>?
+                      </span>
+                    }
+                    options={["To vomit", "To mention/introduce", "To lift something"]}
+                    correctIndex={1}
+                    successMessage="Correct! Usually used in conversation."
+                  />
               {/* Progress Summary */}
               <div className="bg-white rounded-[2rem] p-6 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                 <div className="flex items-center gap-3 mb-4">

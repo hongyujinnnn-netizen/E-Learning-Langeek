@@ -7,7 +7,8 @@ import {
   Layers, Briefcase, Handshake, Puzzle, 
   Link as LinkIcon, Target
 } from 'lucide-react';
-
+import Breadcrumb from "@/components/Breadcrumb";
+import DailyChallenge from "../DailyChallenge";
 // --- TYPE DEFINITIONS ---
 interface Category {
   title: string;
@@ -219,63 +220,6 @@ const EducationalContent = () => {
   );
 };
 
-// --- COMPONENT: DAILY CHALLENGE (UPDATED) ---
-const DailyChallenge = () => {
-  const [answered, setAnswered] = useState<number | null>(null);
-  const correctAnswer = 0; // "Make" is correct for "decision"
-
-  const options = ["Make", "Do", "Create"];
-
-  return (
-    <div className="bg-white rounded-[2rem] p-6 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full -z-0"></div>
-      
-      <div className="flex items-center gap-2 mb-4 relative z-10">
-        <div className="bg-gradient-to-br from-blue-500 to-cyan-600 text-white p-2 rounded-lg shadow-md shadow-blue-200">
-           <Puzzle className="w-5 h-5" />
-        </div>
-        <h3 className="font-bold text-lg text-slate-800">Daily Challenge</h3>
-      </div>
-
-      <div className="space-y-4 relative z-10">
-        <p className="text-slate-600 font-medium">Which word collocates with <span className="text-blue-600 font-bold bg-blue-50 px-2 rounded">"a decision"</span>?</p>
-        
-        <div className="space-y-2">
-          {options.map((opt, idx) => (
-            <button
-              key={idx}
-              onClick={() => setAnswered(idx)}
-              disabled={answered !== null}
-              className={`w-full text-left px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 border flex items-center justify-between
-                ${answered === null 
-                  ? "bg-slate-50 border-slate-100 text-slate-600 hover:bg-blue-50 hover:border-blue-200 hover:text-blue-700" 
-                  : answered === idx && idx === correctAnswer 
-                    ? "bg-emerald-50 border-emerald-200 text-emerald-700"
-                    : answered === idx && idx !== correctAnswer 
-                      ? "bg-red-50 border-red-200 text-red-600"
-                      : idx === correctAnswer
-                        ? "bg-emerald-50 border-emerald-200 text-emerald-700"
-                        : "opacity-50"
-                }
-              `}
-            >
-              {opt}
-              {answered === idx && idx === correctAnswer && <CheckCircle className="w-4 h-4" />}
-              {answered === idx && idx !== correctAnswer && <XCircle className="w-4 h-4" />}
-            </button>
-          ))}
-        </div>
-        
-        {answered === correctAnswer && (
-          <div className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-2 rounded-lg animate-in fade-in slide-in-from-top-2">
-            🎉 Correct! You "make" a decision.
-          </div>
-        )}
-      </div>
-    </div>
-  );
-};
-
 // --- MAIN COMPONENT ---
 export default function CollocationsPage() {
   return (
@@ -293,14 +237,7 @@ export default function CollocationsPage() {
           <div className="mb-12">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="flex-1">
-                {/* Breadcrumb */}
-                <div className="inline-flex flex-wrap items-center gap-2 text-xs font-semibold bg-white px-4 py-1.5 rounded-full shadow-sm border border-slate-100 text-slate-500 mb-6">
-                  <a href="/" className="hover:text-blue-500 transition-colors">Home</a>
-                  <span className="text-slate-300">/</span>
-                  <Link href="/expressions" className="hover:text-blue-500 transition-colors">Expressions</Link>
-                  <span className="text-slate-300">/</span>
-                  <span className="text-indigo-600">English Collocations</span>
-                </div>
+                <Breadcrumb />
 
                 <h1 className="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 tracking-tight leading-tight">
                   Master English <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Collocations</span>
@@ -349,8 +286,17 @@ export default function CollocationsPage() {
 
             {/* Right Column: Sidebar */}
             <div className="w-full lg:w-80 flex flex-col gap-6 shrink-0">
-               <DailyChallenge />
-
+              <DailyChallenge 
+                  category="Collocations"
+                  question={
+                    <span>
+                      Which word collocates with <span className="text-blue-600 font-bold bg-blue-50 px-2 rounded">"a decision"</span>?
+                    </span>
+                  }
+                  options={["Make", "Do", "Create"]}
+                  correctIndex={0}
+                  successMessage="Correct! You 'make' a decision."
+                />
                {/* Progress Summary */}
                <div className="bg-white rounded-[2rem] p-6 border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
                   <div className="flex items-center gap-3 mb-4">

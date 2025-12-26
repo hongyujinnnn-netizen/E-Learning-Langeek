@@ -30,8 +30,7 @@ import {
     UserCheck,
     Scale,
 } from "lucide-react";
-import Link from "next/link";
-// --- TYPES ---
+import Breadcrumb from "@/components/Breadcrumb";
 interface Category {
     id: string;
     title: string;
@@ -553,19 +552,7 @@ export default function ProverbsPage() {
                 <div className="mb-12">
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                         <div className="flex-1">
-                            {/* Breadcrumb */}
-                            <div className="inline-flex flex-wrap items-center gap-2 text-xs font-semibold bg-white px-4 py-1.5 rounded-full shadow-sm border border-slate-100 text-slate-500 mb-6">
-                                <a href="/" className="hover:text-blue-500 transition-colors">
-                                    Home
-                                </a>
-                                <span className="text-slate-300">/</span>
-                                <Link href="/expressions" className="hover:text-blue-500 transition-colors">
-                                    Expressions
-                                </Link>
-                                <span className="text-slate-300">/</span>
-                                <span className="text-indigo-600">English Proverbs</span>
-                            </div>
-
+                            <Breadcrumb />
                             <h1 className="text-4xl md:text-5xl font-extrabold text-slate-800 mb-4 tracking-tight leading-tight">
                                 English{" "}
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
